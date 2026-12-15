@@ -2,6 +2,10 @@
 
 Code for the method described in “Recap-Loc: Recollective-Capture ViT for Drift-Free TIR Loop Closure.”
 
+![Figure 1. Overview of the proposed Recap-Loc framework for drift-free thermal localization.](docs/figures/figure1_framework.png)
+
+*Figure 1. Overview of the proposed Recap-Loc framework for drift-free thermal localization.*
+
 ## Method
 
 One shared, one-channel ViT produces a global image feature. Two heads use that feature:
