@@ -7,23 +7,11 @@
 | Shared feature for both tasks | One backbone call in RecapLocViT.forward feeds both heads |
 | Planar pose (x,y,cos(theta),sin(theta)) | Pose head; heading output is L2-normalized |
 | Retrieval descriptor | MLP projection followed by L2 normalization |
-| Weighted multi-task objective | L_pose + lambda_retrieval * L_retrieval in train_multitask.py |
-| Nearby positive and distant negative | Sampled from pose-labelled training images using spatial radii |
-| Semi-hard triplet mining | Batch negatives filtered by spatial distance, then selected by descriptor distance |
 | Kinematic outlier filtering | Constant-velocity prediction replaces a pose jump exceeding Vmax |
 | Global loop candidate | Maximum cosine similarity over the full fixed reference descriptor memory |
 | Drift reset | If score is greater than threshold, output the stored reference pose (gamma = 1) |
 
-## Explicit assumptions for details omitted in the paper
-
-The manuscript does not define the pose loss formula, retrieval-loss weight lambda, triplet margin alpha, positive/negative spatial radii, or numerical Vmax. The implementation:
-
-- uses Smooth-L1 on planar position and the normalized (cos(theta),sin(theta)) vector;
-- exposes lambda, alpha, positive radius, and negative radius as required training arguments;
-- requires Vmax at inference;
-- uses the manuscript’s reported 0.85 similarity threshold as the inference default.
-
-These choices must be selected or confirmed from the experiment record before claiming a numerically exact reproduction.
+The manuscript does not provide a numerical value for Vmax. It uses the reported 0.85 similarity threshold as the inference default and requires Vmax as an inference argument.
 
 ## Processing order
 
